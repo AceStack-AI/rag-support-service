@@ -1,0 +1,44 @@
+[
+  {
+    "id": "shipping",
+    "query": "delivery estimate",
+    "audience": "public",
+    "expected": [
+      {
+        "documentId": "delivery",
+        "revision": 2,
+        "sectionId": "window"
+      }
+    ]
+  },
+  {
+    "id": "operator",
+    "query": "delivery escalation",
+    "audience": "operator",
+    "expected": [
+      {
+        "documentId": "handoff",
+        "revision": 1,
+        "sectionId": "urgent"
+      }
+    ]
+  },
+  {
+    "id": "abstain",
+    "query": "forex",
+    "audience": "public",
+    "expected": []
+  },
+  {
+    "id": "return",
+    "query": "receipt",
+    "audience": "public",
+    "expected": [
+      {
+        "documentId": "returns",
+        "revision": 1,
+        "sectionId": "receipt"
+      }
+    ]
+  }
+]

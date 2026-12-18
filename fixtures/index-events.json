@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "upsert",
+    "id": "delivery",
+    "revision": 1,
+    "audience": "public",
+    "sections": [
+      {
+        "id": "window",
+        "heading": "Delivery window",
+        "text": "Delivery confirmation takes five days for a tracked package."
+      }
+    ]
+  },
+  {
+    "kind": "upsert",
+    "id": "delivery",
+    "revision": 2,
+    "audience": "public",
+    "sections": [
+      {
+        "id": "window",
+        "heading": "Delivery estimate",
+        "text": "Expect a delivery estimate within two business days."
+      }
+    ]
+  },
+  {
+    "kind": "upsert",
+    "id": "handoff",
+    "revision": 1,
+    "audience": "operator",
+    "sections": [
+      {
+        "id": "urgent",
+        "heading": "Delivery escalation",
+        "text": "An operator handles an overdue delivery escalation."
+      }
+    ]
+  },
+  {
+    "kind": "upsert",
+    "id": "returns",
+    "revision": 1,
+    "audience": "public",
+    "sections": [
+      {
+        "id": "receipt",
+        "heading": "Returns",
+        "text": "Include the receipt for a return."
+      }
+    ]
+  }
+]
