@@ -3,12 +3,12 @@ import { test } from 'node:test';
 import { createPolicyService } from '../src/app/policy-service.mjs';
 import { policy, section } from './helpers.mjs';
 
-test('answers from the latest revision when old and new both match', () => {
-    const service = createPolicyService([
-        policy('returns', 1, 'public', section('window', 'The return window is five days.')),
-        policy('returns', 2, 'public', section('window', 'The return window is seven days.')),
-    ]);
-    const reply = service.answer('return window', 'public');
-    assert.deepEqual(reply.citations.map(item => item.revision), [2]);
-    assert.match(reply.answer, /seven days/);
+test('a delivery retry does not duplicate index sections and a deletion removes them', () => {
+    const item = policy('returns', 1, 'public', section('window', 'Returns are available for seven days.'));
+    const service = createPolicyService([item]);
+    service.applyEvent(item);
+    assert.equal(service.report().indexedSections, 1);
+    service.applyEvent({ kind:'delete', id:'returns', revision:2 });
+    assert.equal(service.report().indexedSections, 0);
+    assert.equal(service.answer('returns','public').state,'no_evidence');
 });

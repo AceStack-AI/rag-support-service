@@ -15,6 +15,6 @@ The index worker applies ordered fixture events from `fixtures/index-events.json
 
 Open the pinned challenge from [AceStack AI](https://acestack.ai/repository-interview). Keep the existing answer and citation contracts. Submit a trace from request to cited revision, a patch, and a regression test.
 
-## Challenge · Keep answers tied to current policy evidence
+## Challenge · Reconcile incremental index updates
 
-An answer can cite a retired revision when the old vocabulary matches a query better. Check the retrieval sequence against the corpus history. Cite only supported sections of active revisions that the current audience can read. Keep citations tied to the exact section that contributes text. If the query only matches retired material, report that you have no evidence. Preserve valid multi-source answers and give a fixture comparison that explains your change.
+Retries can create duplicate sections. Renamed and deleted sections can remain in the search index after the corpus changes. Apply each newer revision incrementally using the stable document ID. An identical retry and an out-of-order event must leave the current index unchanged. A newer delete acts as a tombstone. Keep unrelated documents indexed and show how the revised index affects evidence on the fixed labelled queries.
